@@ -1,0 +1,23 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.card-surface {
+  @apply rounded-2xl border border-white/70 bg-white/80 p-5 shadow-float backdrop-blur;
+}
+
+.action-btn {
+  @apply inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 transition hover:border-accent-300 hover:text-accent-600;
+}
