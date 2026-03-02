@@ -276,7 +276,7 @@ def get_total_balance_cents() -> int:
     return int(collect_sum + income_sum - expense_sum)
 
 
-def get_board(page: int, size: int) -> dict:
+def _build_records(*, include_rejected: bool) -> list[dict]:
     db = get_db()
 
     collect_rows = db.execute(
@@ -285,9 +285,14 @@ def get_board(page: int, size: int) -> dict:
     income_rows = db.execute(
         "SELECT id, date, amount_cents, income_type FROM income_records"
     ).fetchall()
-    expense_rows = db.execute(
-        "SELECT id, date, payer, content, remark, amount_cents, status FROM expense_records WHERE status != 2"
-    ).fetchall()
+    if include_rejected:
+        expense_rows = db.execute(
+            "SELECT id, date, payer, content, remark, amount_cents, status FROM expense_records"
+        ).fetchall()
+    else:
+        expense_rows = db.execute(
+            "SELECT id, date, payer, content, remark, amount_cents, status FROM expense_records WHERE status != 2"
+        ).fetchall()
 
     proofs_map: dict[int, list[str]] = {}
     if expense_rows:
@@ -346,10 +351,24 @@ def get_board(page: int, size: int) -> dict:
         )
 
     data.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
+    return data
+
+
+def get_board(page: int, size: int) -> dict:
+    data = _build_records(include_rejected=False)
     page_items, total_pages = paginate_items(data, page, size)
 
     return {
         "total_balance": cents_to_money(get_total_balance_cents()),
+        "list": page_items,
+        "total_pages": total_pages,
+    }
+
+
+def get_records(page: int, size: int) -> dict:
+    data = _build_records(include_rejected=True)
+    page_items, total_pages = paginate_items(data, page, size)
+    return {
         "list": page_items,
         "total_pages": total_pages,
     }

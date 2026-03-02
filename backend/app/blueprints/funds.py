@@ -38,6 +38,19 @@ def board():
     return success_response(result)
 
 
+@bp.get("/records")
+@super_required
+def records():
+    page, size = parse_page_size(request.args.get("page"), request.args.get("size"))
+    result = fund_service.get_records(page, size)
+
+    for item in result["list"]:
+        if item.get("type") == "expense":
+            item["proofs"] = [_proof_to_url(name) for name in item.get("proofs", [])]
+
+    return success_response(result)
+
+
 @bp.post("/expense")
 @admin_or_super_required
 def create_expense():

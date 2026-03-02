@@ -86,6 +86,31 @@
     }
     ```
     
+### 3.1.1 Get Full Income/Expense Records (Super, with Pagination)
+
+- **GET** `/funds/records`
+    
+- **Parameters**: `page` (default 1), `size` (default 20)
+    
+- **Description**: Returns all records including rejected expense items, sorted by date descending, for super-admin full-table management.
+    
+- **Returns**
+- ```
+    {
+      "list": [
+        {
+          "id": 7,
+          "type": "expense",
+          "status": 2,
+          "amount": 88.5,
+          "date": "2026-03-01",
+          "proofs": ["/uploads/xxx.jpg"]
+        }
+      ],
+      "total_pages": 3
+    }
+    ```
+    
 
 ### 3.2 Submit/Create Expense Reimbursement (Admin/Super)
 

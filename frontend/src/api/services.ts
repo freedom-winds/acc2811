@@ -6,6 +6,7 @@ import type {
   ExpenseStatus,
   IncomePayload,
   LoginResponse,
+  RecordsPayload,
   UserListItem,
   UserPublic,
 } from '@/types/api'
@@ -30,6 +31,9 @@ export const authApi = {
 export const fundsApi = {
   board(page = 1, size = 20) {
     return http.get('/funds/board', { params: { page, size } }).then(unwrap<BoardPayload>)
+  },
+  records(page = 1, size = 20) {
+    return http.get('/funds/records', { params: { page, size } }).then(unwrap<RecordsPayload>)
   },
   createExpense(form: FormData) {
     return http.post('/funds/expense', form).then(unwrap<ExpenseRecord>)

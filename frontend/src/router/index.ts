@@ -53,6 +53,15 @@ const router = createRouter({
         roles: ['super'] as Role[],
       },
     },
+    {
+      path: '/super/records',
+      name: 'super-records',
+      component: () => import('@/views/SuperRecordsView.vue'),
+      meta: {
+        requiresAuth: true,
+        roles: ['super'] as Role[],
+      },
+    },
   ],
 })
 

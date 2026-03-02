@@ -193,7 +193,7 @@ onMounted(() => {
     <section class="relative pl-4 sm:pl-6">
       <div class="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-accent-300 to-transparent" />
 
-      <article v-for="item in rows" :key="`${item.type}_${item.id}`" class="relative mb-4 rounded-2xl border border-white/70 bg-white/85 p-4 shadow-sm">
+      <article v-for="item in rows" :key="`${item.type}_${item.id}`" class="relative mb-3 rounded-2xl border border-white/70 bg-white/85 p-3.5 shadow-sm">
         <div class="absolute -left-[1.03rem] top-6 h-2.5 w-2.5 rounded-full bg-accent-500 ring-4 ring-accent-100" />
 
         <div class="flex flex-wrap items-start justify-between gap-3">
@@ -237,13 +237,16 @@ onMounted(() => {
           </div>
         </div>
 
-        <ProofGrid
-          v-if="item.type === 'expense' && item.proofs.length"
-          :proofs="item.proofs"
-          @open="(idx) => openGallery(item.proofs, idx)"
-        />
+        <div v-if="item.type === 'expense' && item.proofs.length" class="mt-2 flex flex-wrap items-end gap-2">
+          <ProofGrid
+            :proofs="item.proofs"
+            compact
+            @open="(idx) => openGallery(item.proofs, idx)"
+          />
+          <span class="text-xs text-slate-500">共 {{ item.proofs.length }} 张，点击可查看原图</span>
+        </div>
 
-        <div class="mt-4 flex flex-wrap gap-2" v-if="isSuper">
+        <div class="mt-3 flex flex-wrap gap-2" v-if="isSuper">
           <template v-if="item.type === 'expense'">
             <button type="button" class="action-btn" @click="openEdit(item)">
               <Edit3 class="mr-1 h-4 w-4" />

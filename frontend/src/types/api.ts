@@ -60,6 +60,11 @@ export interface BoardPayload {
   total_pages: number
 }
 
+export interface RecordsPayload {
+  list: BoardRecord[]
+  total_pages: number
+}
+
 export interface UserListItem {
   id: number
   username: string

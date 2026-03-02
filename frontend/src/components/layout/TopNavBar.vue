@@ -1,7 +1,7 @@
 ﻿<script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { LayoutList, ReceiptText, ShieldCheck, LogOut } from 'lucide-vue-next'
+import { LayoutList, ReceiptText, ShieldCheck, TableProperties, LogOut } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 import { useFundStore } from '@/stores/fund'
 import { currency } from '@/utils/format'
@@ -24,6 +24,12 @@ const links = computed(() => {
       name: 'super-console',
       label: '管理台',
       icon: ShieldCheck,
+      show: authStore.role === 'super',
+    },
+    {
+      name: 'super-records',
+      label: '总表',
+      icon: TableProperties,
       show: authStore.role === 'super',
     },
   ]

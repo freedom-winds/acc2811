@@ -85,6 +85,31 @@
     }
     ```
     
+### 3.1.1 获取全量收支记录 (Super，带分页)
+
+- **GET** `/funds/records`
+    
+- **参数**: `page` (默认1), `size` (默认20)
+    
+- **说明**: 返回所有收支记录（包含被拒绝报销的支出），按时间倒序，用于 Super 表格总览与管理。
+    
+- **返回**
+- ```
+    {
+      "list": [
+        {
+          "id": 7,
+          "type": "expense",
+          "status": 2,
+          "amount": 88.5,
+          "date": "2026-03-01",
+          "proofs": ["/uploads/xxx.jpg"]
+        }
+      ],
+      "total_pages": 3
+    }
+    ```
+    
 
 ### 3.2 提交/创建 支出报销 (Admin/Super)
 

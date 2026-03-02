@@ -90,3 +90,28 @@ def test_super_delete_expense_removes_image(client, login_as, app):
     delete_resp = client.delete(f"/api/v1/funds/record/expense/{expense_id}", headers=headers)
     assert delete_resp.status_code == 200
     assert not full_path.exists()
+
+
+def test_super_records_include_rejected_expense(client, login_as):
+    headers = login_as("super1")
+    created = create_expense(client, headers, "32.00")
+    expense_id = created.get_json()["data"]["id"]
+
+    client.patch(
+        f"/api/v1/funds/expense/{expense_id}/status",
+        headers=headers,
+        json={"status": 2},
+    )
+
+    resp = client.get("/api/v1/funds/records?page=1&size=50", headers=headers)
+    assert resp.status_code == 200
+    records = resp.get_json()["data"]["list"]
+    rejected = [item for item in records if item["type"] == "expense" and item["id"] == expense_id]
+    assert rejected
+    assert rejected[0]["status"] == 2
+
+
+def test_non_super_cannot_list_all_records(client, login_as):
+    headers = login_as("admin1")
+    resp = client.get("/api/v1/funds/records", headers=headers)
+    assert resp.status_code == 403
